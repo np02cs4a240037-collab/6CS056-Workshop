@@ -1,6 +1,6 @@
 <x-layouts.app>
     <div class="mb-6">
-        <h1 class="text-2xl font-bold text-gray-900">{{ $course->name }}</h1>
+        <h1 class="text-2xl font-bold text-gray-900">{{ $course->title }}</h1>
         <p class="mt-1 text-sm text-gray-500">Course details</p>
     </div>
 
@@ -11,20 +11,20 @@
                 <p class="mt-1 text-base font-medium text-gray-900">{{ $course->id }}</p>
             </div>
             <div>
-                <p class="text-sm text-gray-500">Name</p>
-                <p class="mt-1 text-base font-medium text-gray-900">{{ $course->name }}</p>
+                <p class="text-sm text-gray-500">Title</p>
+                <p class="mt-1 text-base font-medium text-gray-900">{{ $course->title }}</p>
             </div>
             <div>
-                <p class="text-sm text-gray-500">Duration</p>
-                <p class="mt-1 text-base font-medium text-gray-900">{{ $course->duration }}</p>
+                <p class="text-sm text-gray-500">Code</p>
+                <p class="mt-1 text-base font-medium text-gray-900">{{ $course->code }}</p>
             </div>
             <div>
-                <p class="text-sm text-gray-500">Fee</p>
-                <p class="mt-1 text-base font-medium text-gray-900">Rs. {{ number_format($course->fee, 2) }}</p>
+                <p class="text-sm text-gray-500">Credits</p>
+                <p class="mt-1 text-base font-medium text-gray-900">{{ $course->credits }}</p>
             </div>
-            <div>
-                <p class="text-sm text-gray-500">Difficulty</p>
-                <p class="mt-1 text-base font-medium text-gray-900">{{ $course->difficulty }}</p>
+            <div class="md:col-span-2">
+                <p class="text-sm text-gray-500">Description</p>
+                <p class="mt-1 text-base font-medium text-gray-900">{{ $course->description }}</p>
             </div>
         </div>
 

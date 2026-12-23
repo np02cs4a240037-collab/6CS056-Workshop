@@ -10,15 +10,8 @@ class Student extends Model
     use HasFactory;
 
     protected $fillable = [
-        'name', 'email', 'phone', 'address', 'date_of_birth',
+        'name',
+        'email',
+        'phone',
     ];
-
-    protected $casts = [
-        'date_of_birth' => 'date',
-    ];
-
-    public function getAgeAttribute(): ?int
-    {
-        return $this->date_of_birth?->age;
-    }
 }

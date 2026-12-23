@@ -12,7 +12,7 @@
 
     <div class="mb-4">
         <label for="course-search" class="mb-1 block text-sm font-medium text-gray-700">Search Courses</label>
-        <input type="search" id="course-search" placeholder="Search by course name..."
+        <input type="search" id="course-search" placeholder="Search by course title..."
                class="block w-full max-w-md rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200">
     </div>
 
@@ -22,10 +22,10 @@
                 <thead class="bg-gray-100 text-left text-xs font-semibold uppercase tracking-wider text-gray-600">
                     <tr>
                         <th class="px-4 py-3">ID</th>
-                        <th class="px-4 py-3">Name</th>
-                        <th class="px-4 py-3">Duration</th>
-                        <th class="px-4 py-3">Fee</th>
-                        <th class="px-4 py-3">Difficulty</th>
+                        <th class="px-4 py-3">Title</th>
+                        <th class="px-4 py-3">Code</th>
+                        <th class="px-4 py-3">Credits</th>
+                        <th class="px-4 py-3">Description</th>
                         <th class="px-4 py-3">Actions</th>
                     </tr>
                 </thead>
@@ -33,10 +33,10 @@
                     @forelse($courses as $course)
                         <tr class="hover:bg-gray-50">
                             <td class="px-4 py-3">{{ $course->id }}</td>
-                            <td class="px-4 py-3 font-medium text-gray-900">{{ $course->name }}</td>
-                            <td class="px-4 py-3">{{ $course->duration }}</td>
-                            <td class="px-4 py-3 whitespace-nowrap">Rs. {{ number_format($course->fee, 2) }}</td>
-                            <td class="px-4 py-3">{{ $course->difficulty }}</td>
+                            <td class="px-4 py-3 font-medium text-gray-900">{{ $course->title }}</td>
+                            <td class="px-4 py-3">{{ $course->code }}</td>
+                            <td class="px-4 py-3">{{ $course->credits }}</td>
+                            <td class="px-4 py-3">{{ $course->description }}</td>
                             <td class="px-4 py-3">
                                 <div class="flex items-center gap-2 whitespace-nowrap">
                                     <a href="{{ route('courses.show', $course) }}" class="text-blue-600 hover:underline">View</a>
@@ -99,10 +99,10 @@
         return `
             <tr class="hover:bg-gray-50">
                 <td class="px-4 py-3">${course.id}</td>
-                <td class="px-4 py-3 font-medium text-gray-900">${course.name}</td>
-                <td class="px-4 py-3">${course.duration}</td>
-                <td class="px-4 py-3 whitespace-nowrap">Rs. ${Number(course.fee).toFixed(2)}</td>
-                <td class="px-4 py-3">${course.difficulty}</td>
+                <td class="px-4 py-3 font-medium text-gray-900">${course.title}</td>
+                <td class="px-4 py-3">${course.code}</td>
+                <td class="px-4 py-3">${course.credits}</td>
+                <td class="px-4 py-3">${course.description}</td>
                 <td class="px-4 py-3">
                     <div class="flex items-center gap-2 whitespace-nowrap">
                         <a href="/courses/${course.id}" class="text-blue-600 hover:underline">View</a>

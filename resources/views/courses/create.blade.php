@@ -5,10 +5,10 @@
 
             <form action="{{ route('courses.store') }}" method="POST" class="space-y-4">
                 @csrf
-                <x-form-input label="Name" name="name" />
-                <x-form-input label="Duration" name="duration" />
-                <x-form-input label="Fee" name="fee" type="number" step="0.01" />
-                <x-form-input label="Difficulty" name="difficulty" />
+                <x-form-input label="Title" name="title" />
+                <x-form-input label="Code" name="code" />
+                <x-form-textarea label="Description" name="description" />
+                <x-form-input label="Credits" name="credits" type="number" />
 
                 <div class="flex flex-col gap-3 pt-2 sm:flex-row">
                     <button type="submit"

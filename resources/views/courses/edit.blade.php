@@ -6,10 +6,10 @@
             <form action="{{ route('courses.update', $course) }}" method="POST" class="space-y-4">
                 @csrf
                 @method('PUT')
-                <x-form-input label="Name" name="name" :value="$course->name" />
-                <x-form-input label="Duration" name="duration" :value="$course->duration" />
-                <x-form-input label="Fee" name="fee" type="number" step="0.01" :value="$course->fee" />
-                <x-form-input label="Difficulty" name="difficulty" :value="$course->difficulty" />
+                <x-form-input label="Title" name="title" :value="$course->title" />
+                <x-form-input label="Code" name="code" :value="$course->code" />
+                <x-form-textarea label="Description" name="description" :value="$course->description" />
+                <x-form-input label="Credits" name="credits" type="number" :value="$course->credits" />
 
                 <div class="flex flex-col gap-3 pt-2 sm:flex-row">
                     <button type="submit"
