@@ -1,41 +1,18 @@
-<?php
-
-namespace App\Http\Controllers\Api;
-
-use App\Http\Controllers\Controller;
-use App\Http\Requests\Course\StoreCourseRequest;
-use App\Http\Requests\Course\UpdateCourseRequest;
-use App\Http\Resources\CourseResource;
-use App\Models\Course;
-use Illuminate\Http\JsonResponse;
-
-class CourseController extends Controller
+public function search(Request $request)
 {
-    public function index()
-    {
-        return CourseResource::collection(Course::all());
-    }
+$search = $request->input('search', '');
 
-    public function store(StoreCourseRequest $request)
-    {
-        $course = Course::create($request->validated());
-        return (new CourseResource($course))->response()->setStatusCode(201);
-    }
+$user = $request->user();
 
-    public function show(Course $course)
-    {
-        return new CourseResource($course);
-    }
+$query = $user->is_admin
+? Course::query()
+: $user->courses();
 
-    public function update(UpdateCourseRequest $request, Course $course)
-    {
-        $course->update($request->validated());
-        return new CourseResource($course->fresh());
-    }
+if ($search !== '') {
+$query->where('name', 'like', '%' . $search . '%');
+}
 
-    public function destroy(Course $course): JsonResponse
-    {
-        $course->delete();
-        return response()->json(null, 204);
-    }
+$courses = $query->latest()->get();
+
+return response()->json($courses);
 }

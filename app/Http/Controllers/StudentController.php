@@ -1,51 +1,37 @@
-<?php
-
-namespace App\Http\Controllers;
-
-use App\Http\Requests\Student\StoreStudentRequest;
-use App\Http\Requests\Student\UpdateStudentRequest;
-use App\Models\Student;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\View\View;
-
-class StudentController extends Controller
+public function index()
 {
-    public function index(): View
-    {
-        $students = Student::latest()->paginate(10);
-        return view('students.index', compact('students'));
-    }
+// Only return the view – no students are loaded here
+return view('students.index');
+}
 
-    public function create(): View
-    {
-        return view('students.create');
-    }
+public function data(Request $request)
+{
+$search = $request->input('search', '');
+$page = max(1, (int) $request->input('page', 1));
+$perPage = 10;
 
-    public function store(StoreStudentRequest $request): RedirectResponse
-    {
-        Student::create($request->validated());
-        return redirect()->route('students.index')->with('success', 'Student created.');
-    }
+$query = Student::query();
 
-    public function show(Student $student): View
-    {
-        return view('students.show', compact('student'));
-    }
+if ($search !== '') {
+$query->where(function ($q) use ($search) {
+$q->where('name', 'like', "%{$search}%")
+->orWhere('email', 'like', "%{$search}%")
+->orWhere('phone', 'like', "%{$search}%");
+});
+}
 
-    public function edit(Student $student): View
-    {
-        return view('students.edit', compact('student'));
-    }
+$total = $query->count();
+$lastPage = (int) ceil($total / $perPage);
 
-    public function update(UpdateStudentRequest $request, Student $student): RedirectResponse
-    {
-        $student->update($request->validated());
-        return redirect()->route('students.index')->with('success', 'Student updated.');
-    }
+$students = $query
+->latest()
+->skip(($page - 1) * $perPage)
+->take($perPage)
+->get();
 
-    public function destroy(Student $student): RedirectResponse
-    {
-        $student->delete();
-        return redirect()->route('students.index')->with('success', 'Student deleted.');
-    }
+return response()->json([
+'students' => $students,
+'current_page' => $page,
+'last_page' => max(1, $lastPage),
+]);
 }

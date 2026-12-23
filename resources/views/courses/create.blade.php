@@ -1,9 +1,26 @@
-@extends('layouts.app')
-@section('content')
-<h1>New Course</h1>
-<form action="{{ route('courses.store') }}" method="POST">
-    @csrf
-    @include('courses._form')
-    <button class="btn">Save</button>
-</form>
-@endsection
+<x-layouts.app>
+    <div class="w-full max-w-2xl mx-auto">
+        <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+            <h1 class="mb-6 text-2xl font-bold text-gray-900">Create Course</h1>
+
+            <form action="{{ route('courses.store') }}" method="POST" class="space-y-4">
+                @csrf
+                <x-form-input label="Name" name="name" />
+                <x-form-input label="Duration" name="duration" />
+                <x-form-input label="Fee" name="fee" type="number" step="0.01" />
+                <x-form-input label="Difficulty" name="difficulty" />
+
+                <div class="flex flex-col gap-3 pt-2 sm:flex-row">
+                    <button type="submit"
+                            class="inline-flex items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white cursor-pointer hover:bg-blue-700">
+                        Save
+                    </button>
+                    <a href="{{ route('courses.index') }}"
+                       class="inline-flex items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</x-layouts.app>
